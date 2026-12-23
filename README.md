@@ -19,7 +19,7 @@ how to ask.
 ## Install
 
 ```bash
-npm install github:Diverso-digitech/mbx-icons#v0.8.0
+npm install github:Diverso-digitech/mbx-icons#v0.9.0
 ```
 
 `dist/` is committed, so a git install needs no build step. Pin a tag; bump
@@ -139,6 +139,16 @@ import nails from '@mbx/icons/3d/png/nails@2x.png';       // apps, 128 / 256 / 3
 import { names3d, icon3dForCategory } from '@mbx/icons/3d';
 icon3dForCategory('hair/braids/new-node')     // 'braids' (nearest ancestor), null if nothing matches
 ```
+
+In the Expo apps use the component, which brings its own pale ground:
+
+```tsx
+import { Mbx3dIcon, icon3dForCategory } from '@mbx/icons/3d/react-native';
+<Mbx3dIcon name="haircut" size={44} radius={12} />   // a circle when radius is left out
+```
+
+`@mbx/icons/3d/roundel/<name>@{1x,2x,3x}.png` is the picture on its own pale disc.
+The API uploads these as the category images.
 
 Most objects are black, so always put them on a pale ground (`#eceded`), in the
 dark theme too.
