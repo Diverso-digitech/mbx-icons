@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Builds the 3D family from the 640 px masters in src/3d and the list in src/3d.mjs.
 //
-//   dist/3d/webp/<name>.webp            320 px, for the web
+//   dist/3d/webp/<name>.webp            272 px, for the web
 //   dist/3d/png/<name>@{1x,2x,3x}.png   128/256/384 px, for the apps
 //   dist/3d/index.js / .d.ts            names, icon3dForCategory(path)
 //   docs/3d.html                        contact sheet
@@ -35,7 +35,7 @@ if (sharp) {
   for (const dir of ['webp', 'png']) mkdirSync(join(out, dir), { recursive: true });
   for (const { name } of icons3d) {
     const master = join(masters, `${name}.png`);
-    await sharp(master).resize(320).webp({ quality: 86, effort: 6 }).toFile(join(out, 'webp', `${name}.webp`));
+    await sharp(master).resize(272).webp({ quality: 80, alphaQuality: 80, effort: 6 }).toFile(join(out, 'webp', `${name}.webp`));
     for (const scale of [1, 2, 3]) await sharp(master).resize(128 * scale).png().toFile(join(out, 'png', `${name}@${scale}x.png`));
   }
 }
