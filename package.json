@@ -1,6 +1,6 @@
 {
   "name": "@mbx/icons",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Outline icon library for the barber trade, shared by the MyBarber apps, admin dashboard and website.",
   "license": "SEE LICENSE IN LICENSE",
   "private": false,
@@ -39,6 +39,11 @@
       "types": "./dist/3d/index.d.ts",
       "default": "./dist/3d/index.js"
     },
+    "./3d/react-native": {
+      "types": "./dist/3d/react-native.d.ts",
+      "default": "./dist/3d/react-native.js"
+    },
+    "./3d/roundel/*": "./dist/3d/roundel/*",
     "./3d/webp/*": "./dist/3d/webp/*",
     "./3d/png/*": "./dist/3d/png/*"
   },
