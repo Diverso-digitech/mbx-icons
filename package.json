@@ -1,6 +1,6 @@
 {
   "name": "@mbx/icons",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "description": "Outline icon library for the barber trade, shared by the MyBarber apps, admin dashboard and website.",
   "license": "SEE LICENSE IN LICENSE",
   "private": false,
@@ -34,7 +34,13 @@
       "default": "./dist/frosted/index.js"
     },
     "./frosted/svg/*": "./dist/frosted/svg/*",
-    "./frosted/png/*": "./dist/frosted/png/*"
+    "./frosted/png/*": "./dist/frosted/png/*",
+    "./3d": {
+      "types": "./dist/3d/index.d.ts",
+      "default": "./dist/3d/index.js"
+    },
+    "./3d/webp/*": "./dist/3d/webp/*",
+    "./3d/png/*": "./dist/3d/png/*"
   },
   "files": [
     "LICENSE",
@@ -44,8 +50,8 @@
     "src"
   ],
   "scripts": {
-    "build": "node scripts/build.mjs && node scripts/build-frosted.mjs",
-    "check": "npm run build && git diff --quiet -- dist docs || (echo \"dist/ is stale \u2014 run npm run build and commit\" && exit 1)"
+    "build": "node scripts/build.mjs && node scripts/build-frosted.mjs && node scripts/build-3d.mjs",
+    "check": "npm run build && git diff --quiet -- dist docs || (echo \"dist/ is stale — run npm run build and commit\" && exit 1)"
   },
   "peerDependencies": {
     "react": ">=18",
