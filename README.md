@@ -19,7 +19,7 @@ how to ask.
 ## Install
 
 ```bash
-npm install github:Diverso-digitech/mbx-icons#v0.6.1
+npm install github:Diverso-digitech/mbx-icons#v0.7.0
 ```
 
 `dist/` is committed, so a git install needs no build step. Pin a tag; bump
@@ -125,6 +125,27 @@ pipeline take the PNGs; the SVGs rely on filters (`feGaussianBlur`,
 Source: [`src/frosted.mjs`](src/frosted.mjs). Each entry is `back` (solid
 markup using `url(#g)` / `url(#g2)`), `glass` (plate paths) and optional white
 `detail`. PNGs are rendered by the optional dev dependency `sharp`.
+
+## 3D family
+
+Preview: [`docs/3d.html`](docs/3d.html). Realistic 3D pictures of the services,
+for 40 px and up: category tiles, the website, empty states. This family
+replaces the frosted one; a service without a 3D picture yet still has its
+frosted icon under the same name.
+
+```tsx
+import haircut from '@mbx/icons/3d/webp/haircut.webp';   // web (Next.js), 320 px
+import nails from '@mbx/icons/3d/png/nails@2x.png';       // apps, 128 / 256 / 384 px
+
+import { names3d, icon3dForCategory } from '@mbx/icons/3d';
+icon3dForCategory('hair/braids/box-braids')   // 'braids' (nearest ancestor), null if nothing matches
+```
+
+Most objects are black, so always put them on a pale ground (`#eceded`), in the
+dark theme too.
+
+To add one, save the 640 px transparent render as `src/3d/<name>.png`, list it in
+[`src/3d.mjs`](src/3d.mjs) and run `npm run build`.
 
 ## Adding or changing an icon
 
